@@ -8,7 +8,7 @@ def Add_Assignment(assignments):
     
     while True:
         
-        course = input("What class would you like to enter an assignment for? (Q to quit): ")
+        course = input("What class would you like to enter an assignment for? (Q to quit): ").upper().strip()
         # Takes the class name from the user.
         
         if (course.upper() == "Q"):
@@ -40,36 +40,66 @@ def Remove_Assignment(assignments):
     """Removes assignments according to the user's input and prints the new dictionary"""
     while True:
         
-        course = input("What class would you like to remove an assignment from? (Q to quit): ")
+        course = input("What class would you like to remove an assignment from? (Q to quit): ").upper().strip()
         
         if (course.upper() == "Q"):
             break #Stops the loop when the user enters "q" or "Q".
         
+        if course not in assignments.keys(): #Makes sure the course is in the dictionary.
+            print(f"You don't have any assignments for {course}")
+       continue
+        
         assignment = input(f"Which assignment for {course}? ")        
      
-          
-        if course in assignments.keys(): #Makes sure the course is in the dictionary.
+        if assignment not in assignments[course].keys():
+            print("No such assignment")
+            continue
+    
+        else:
             del assignments[course][assignment] #Removes assignment from the dictionary.
             print(f"Removed {assignment} from {course}.")
-        
-        else:
-            print("Assignment not found.")
         
     print("YOUR NEW TODO LIST:")
     pp.pprint(assignments)
 
 def print_course_specifically(assignments):
     while True:
-        course = input("What specific course would you like to see your assignments for? (Q for quit)")
+        course = input("What specific course would you like to see your assignments for? (Q for quit)").upper().strip()
         if (course.upper() == "Q"):
             break
-        elif course in assignments:
+        elif course in assignments.keys():
             print(f"{assignments[course]}")
         else:
             print(f"You have no assignment for {course}")
+            
+def sort_assignments(assignments):
+
+    flat_list = [
+        (course, assignment, due_date) #Puts the items in this order into a single tuple and assigns it to flat_list
+        for course, assignment in assignments.items() #Iterates through the outer dictionary.
+        for assignment, due_date in assignment.items()] #Iterates through the inner dictionary.
+    
+    by_due_date = sorted(flat_list, key=lambda item: item[2]) #Sorts flat_list by the due date item.
+    # Lambda item: items[2] tells sorted to compare based on the third item.
+    
+    print("YOUR SORTED TODO LIST:")
+    pp.pprint(by_due_date)
         
-
-
+def grab_nearest_assignment(assignments):
+    
+    flat_list = [
+        (course, assignment, due_date) #Puts the items in this order into a single tuple and assigns it to flat_list
+        for course, assignment in assignments.items() #Iterates through the outer dictionary.
+        for assignment, due_date in assignment.items()] #Iterates through the inner dictionary.
+    
+    by_due_date = sorted(flat_list, key=lambda item: item[2]) #Sorts flat_list by the due date item.
+    # Lambda item: items[2] tells sorted to compare based on the third item.
+    
+    print("YOUR NEAREST ASSIGNMENT IS:")
+    print(by_due_date[0])
+    
 Add_Assignment(assignments)
 Remove_Assignment(assignments)
 print_course_specifically(assignments)
+sort_assignments(assignments)
+grab_nearest_assignment(assignments)
