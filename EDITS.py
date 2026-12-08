@@ -63,12 +63,13 @@ def Remove_Assignment(assignments):
     pp.pprint(assignments)
 
 def print_course_specifically(assignments):
+    #while true loop allows for user to ask for specific course until they quit
     while True:
         course = input("What specific course would you like to see your assignments for? (Q for quit)").upper().strip()
         if (course.upper() == "Q"):
             break
         elif course in assignments.keys():
-            print(f"{assignments[course]}")
+            print(assignments[course])#prints course assignmnents for selected course
         else:
             print(f"You have no assignment for {course}")
             
