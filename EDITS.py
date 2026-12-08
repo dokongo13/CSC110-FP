@@ -47,7 +47,7 @@ def Remove_Assignment(assignments):
         
         if course not in assignments.keys(): #Makes sure the course is in the dictionary.
             print(f"You don't have any assignments for {course}")
-       continue
+            continue
         
         assignment = input(f"Which assignment for {course}? ")        
      
@@ -73,27 +73,27 @@ def print_course_specifically(assignments):
             print(f"You have no assignment for {course}")
             
 def sort_assignments(assignments):
-
-    flat_list = [
-        (course, assignment, due_date) #Puts the items in this order into a single tuple and assigns it to flat_list
-        for course, assignment in assignments.items() #Iterates through the outer dictionary.
-        for assignment, due_date in assignment.items()] #Iterates through the inner dictionary.
+    """Converts the nested dictionary into list of tuples then sorts the assignments according to due date"""
+    tuple_list = [] #Creates an empty list.
     
-    by_due_date = sorted(flat_list, key=lambda item: item[2]) #Sorts flat_list by the due date item.
-    # Lambda item: items[2] tells sorted to compare based on the third item.
+    for course, assignment in assignments.items():#Iterates through the outer dictionary.
+        for assignment, due_date in assignment.items():#Iterates through the inner dictionary.
+            tuple_list.append((course, assignment, due_date)) #Creates a tuple list in this format and appends it to tuple_list.
+    
+    by_due_date = sorted(tuple_list, key=lambda item: item[2]) #Sorts tuple_list by the due date item.
     
     print("YOUR SORTED TODO LIST:")
     pp.pprint(by_due_date)
         
 def grab_nearest_assignment(assignments):
     
-    flat_list = [
-        (course, assignment, due_date) #Puts the items in this order into a single tuple and assigns it to flat_list
-        for course, assignment in assignments.items() #Iterates through the outer dictionary.
-        for assignment, due_date in assignment.items()] #Iterates through the inner dictionary.
+    tuple_list = [] #Creates an empty list.
     
-    by_due_date = sorted(flat_list, key=lambda item: item[2]) #Sorts flat_list by the due date item.
-    # Lambda item: items[2] tells sorted to compare based on the third item.
+    for course, assignment in assignments.items():#Iterates through the outer dictionary.
+        for assignment, due_date in assignment.items():#Iterates through the inner dictionary.
+            tuple_list.append((course, assignment, due_date)) #Creates a tuple list in this format and appends it to tuple_list.
+    
+    by_due_date = sorted(tuple_list, key=lambda item: item[2]) #Sorts tuple_list by the due date item.
     
     print("YOUR NEAREST ASSIGNMENT IS:")
     print(by_due_date[0])
