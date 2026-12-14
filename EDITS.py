@@ -1,5 +1,6 @@
 import datetime as dt
 import pprint as pp
+import json
 
 assignments = {}
 
@@ -29,7 +30,7 @@ def Add_Assignment(assignments):
             else:
                 break
             
-        assignments[course][assignment] = dt.date.fromisoformat(date_string)
+        assignments[course][assignment] =date_string
         #Converts the user's date input into a date object and saves it.
         
     print("YOUR NEW TODO LIST:")
@@ -81,10 +82,11 @@ def sort_assignments(assignments):
         for assignment, due_date in assignment.items():#Iterates through the inner dictionary.
             tuple_list.append((course, assignment, due_date)) #Creates a tuple list in this format and appends it to tuple_list.
     
-    by_due_date = sorted(tuple_list, key=lambda item: item[2]) #Sorts tuple_list by the due date item.
+    by_due_date = sorted(tuple_list, key=lambda item: dt.date.fromisoformat(item[2])) #Sorts tuple_list by the due date item.
     
     print("YOUR SORTED TODO LIST:")
-    pp.pprint(by_due_date)
+    pp.pprint(by_due_date, width=3)
+    
         
 def grab_nearest_assignment(assignments):
     
@@ -94,13 +96,30 @@ def grab_nearest_assignment(assignments):
         for assignment, due_date in assignment.items():#Iterates through the inner dictionary.
             tuple_list.append((course, assignment, due_date)) #Creates a tuple list in this format and appends it to tuple_list.
     
-    by_due_date = sorted(tuple_list, key=lambda item: item[2]) #Sorts tuple_list by the due date item.
+    by_due_date = sorted(tuple_list, key=lambda item: dt.date.fromisoformat(item[2]))#Sorts tuple_list by the due date item.
     
     print("YOUR NEAREST ASSIGNMENT IS:")
     print(by_due_date[0])
+
+def save_to_json(assignments, filename="todo.json"):
+    with open(filename, "w") as file:
+        json.dump(assignments, file, indent=4)
+
+def reopen_to_json(assignments, filename="todo.json"):
+    with open(filename, "r") as file:
+        assignments = json.load(file)
+
+def main():
     
-Add_Assignment(assignments)
-Remove_Assignment(assignments)
-print_course_specifically(assignments)
-sort_assignments(assignments)
-grab_nearest_assignment(assignments)
+    reopen_to_json(assignments)
+    Add_Assignment(assignments)
+    Remove_Assignment(assignments)
+    sort_assignments(assignments)
+    save_to_json(assignments)
+    print_course_specifically(assignments)
+    grab_nearest_assignment(assignments)
+    reopen_to_json(assignments)
+
+
+if __name__ == "__main__":
+    main()
