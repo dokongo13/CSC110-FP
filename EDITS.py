@@ -10,9 +10,9 @@ def Add_Assignment(assignments):
     while True:
         
         course = input("What class would you like to enter an assignment for? (Q to quit): ").upper().strip()
-        # Takes the class name from the user.
+        # Takes the class name from the user, turn it to uppercase and remove all spaces.
         
-        if (course.upper() == "Q"):
+        if (course.upper() == "Q"): # Allows the user to quit.
             break
             
         # If the course doesn't already appear, add it.
@@ -104,22 +104,52 @@ def grab_nearest_assignment(assignments):
 def save_to_json(assignments, filename="todo.json"):
     with open(filename, "w") as file:
         json.dump(assignments, file, indent=4)
+        print("Your assignment to-do list has been saved to JSON.")
 
-def reopen_to_json(assignments, filename="todo.json"):
+def reopen_to_json(filename="todo.json"):
     with open(filename, "r") as file:
         assignments = json.load(file)
+        print(f"Here is your assignment list {assignments}")
+        return assignments
 
 def main():
     
-    reopen_to_json(assignments)
-    Add_Assignment(assignments)
-    Remove_Assignment(assignments)
-    sort_assignments(assignments)
-    save_to_json(assignments)
-    print_course_specifically(assignments)
-    grab_nearest_assignment(assignments)
-    reopen_to_json(assignments)
-
+    assignments = reopen_to_json()
+    
+    while True:
+        print("\n---- ASSIGNMENT TRACKER TO DO LIST MENU -----")
+        print("1. Add assignment")
+        print("2. Remove assignment")
+        print("3. Print specific course")
+        print("4. Sort assignments")
+        print("5. Grab nearest assignment")
+        print("6. Save to JSON file")
+        
+        
+        x= input("Choose an option (1-6)(Q for quit): ").strip()
+        
+        if (x.upper() == "Q"):
+            save_to_json(assignments)
+            print(f"Here is your final assignment list {assignments}")
+            print("Goodbye!")
+            break
+        elif x == "1":
+            Add_Assignment(assignments)
+        elif x == "2":
+            Remove_Assignment(assignments)
+        elif x == "3":
+            print_course_specifically(assignments)
+        elif x == "4":
+            sort_assignments(assignments)
+        elif x == "5":
+            grab_nearest_assignment(assignments)
+        elif x == "6":
+            save_to_json(assignments)
+ 
+            
+        else:
+            print("Invalid choice. Please enter a number between 1 and 5")
+        
 
 if __name__ == "__main__":
     main()
