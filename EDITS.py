@@ -27,7 +27,7 @@ def Add_Assignment(assignments):
             if len(date_string) != 10 or date_string[4] != "-" or date_string[7] != "-" or not date_string[0:4].isdigit() or not date_string[5:7].isdigit() or not date_string[8:10].isdigit() or int(date_string[5:7]) not in range(1, 13) or int(date_string[8:10]) not in range(1, 32):
                 # Makes sure that the date length is equal to 10, the year, month and day are seperated by "-" and are digits, and the months are between 1 to 12 and days between 1 to 31.
                 # According to online search this is the format to embolden "\033[1m".
-                print(f"\033[1mERROR\033[0m, date format must be typed exactly \033[1mYYYY-MM-DD\033[0m such as 2026-06-01.")
+                print(f"\033[1mERROR\033[0m, date format must be typed exactly \033[1mYYYY-MM-DD\033[0m such as 2026-06-01. Date must also have valid month and day!")
             else:
                 break
             
