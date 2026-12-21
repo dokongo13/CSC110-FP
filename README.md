@@ -2,11 +2,11 @@
 ## Code:
 We designed an assignment tracker to help students manage their school work. The assignment tracker allows students to: 
 
-**1. Add assignments 
-2. Remove assignments
-3. Display the assignments of a specific course
-4. Sort assignments by due date
-5. Grab the nearest assignment**
+**1. Add assignments** 
+**2. Remove assignments**
+**3. Display the assignments of a specific course**
+**4. Sort assignments by due date**
+**5. Grab the nearest assignment**
 
 Our code consists of 8 functions, including the main function. First, we started by importing three modules; datetime, pprint and json. We used the datetime module to save the date as a date object in python to be able to sort it. We used the pretty print module to print our nested dictionary in a clean readable format. Finally, we used the json module to save our dictionary as json data and reopen it whenever the code is run again. For the function, we defined:
 
@@ -36,8 +36,8 @@ According to the user’s input a specific function that we defined above will b
 ## Instructions:
 ### How to use assignment tracker
 
-Open assignment tracker known as EDITS.py in Thonny.
-Press play.
+- Open assignment tracker known as EDITS.py in Thonny.
+- Press play.
 If available an old JSON file attached to a previous session with the assignment tracker will be opened.
 Type 1 and press enter into shell where input asks “Choose an option (1-6)(Q for quit)”.
 Enter a class code after being asked for one e.g. FRN120.
