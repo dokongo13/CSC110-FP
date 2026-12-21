@@ -35,6 +35,7 @@ Our code consists of 8 functions, including the main function. First, we started
 4. Sort assignments
 5. Grab nearest assignment
 6. Save to JSON file
+   
 According to the user’s input a specific function that we defined above will be called. At the end, the user can quit the whole program and their assignments dictionary will be automatically saved and displayed to them.
 
 ## Instructions:
