@@ -3,9 +3,13 @@
 We designed an assignment tracker to help students manage their school work. The assignment tracker allows students to: 
 
 **1. Add assignments** 
+
 **2. Remove assignments**
+
 **3. Display the assignments of a specific course**
+
 **4. Sort assignments by due date**
+
 **5. Grab the nearest assignment**
 
 Our code consists of 8 functions, including the main function. First, we started by importing three modules; datetime, pprint and json. We used the datetime module to save the date as a date object in python to be able to sort it. We used the pretty print module to print our nested dictionary in a clean readable format. Finally, we used the json module to save our dictionary as json data and reopen it whenever the code is run again. For the function, we defined:
@@ -38,32 +42,30 @@ According to the user’s input a specific function that we defined above will b
 
 - Open assignment tracker known as EDITS.py in Thonny.
 - Press play.
-If available an old JSON file attached to a previous session with the assignment tracker will be opened.
-Type 1 and press enter into shell where input asks “Choose an option (1-6)(Q for quit)”.
-Enter a class code after being asked for one e.g. FRN120.
-Enter name of assignment being asked for an assignment e.g. Oral exam.
-Enter a date in the format of “YYYY-MM-DD” exactly e.g. 2026-01-07.
-You will be given the option to add another assignment for another class. 
-Continue adding course codes followed by assignments until you have entered all your desired assignments.
-When done enter Q  to quit when asked “What class would you like to enter an assignment for? (Q to quit):”.
-Enter 2 into shell where input asks “Choose an option (1-6)(Q for quit)”.
-To remove an assignment start by entering the course code e.g. FRN120.
-To remove assignment type in name of assignment into shell after “Which assignment for FRN120?” Oral exam.
-Assignment is removed.
-When done enter Q  to quit when asked “What class would you like to enter an assignment for? (Q to quit):”.
-Want to print for a specific course’s assignments? Enter 3 after “Choose an option (1-6)(Q for quit):“. 
-Type in name of specific course code e.g. ENG 280.
-Any assignments saved with that course code will come up if there is none you will be told so.
-When done enter Q  to quit when asked “What specific course would you like to see your assignments for? (Q for quit):”.
-Enter 4 after ”Choose an option (1-6)(Q for quit):”.
-Assignments are printed in a Sorted to do list.
-When done enter Q  to quit when asked “What specific course would you like to see your assignments for? (Q for quit):”.
-Enter 5 when asked to choose an option.
-Most urgent assignment comes up. 
-It is printed.
-Enter 6 after  “Choose an option (1-6)(Q for quit)”.
-This saves changes as a JSON file that can be reopened later.
-Done with an assignment tracker? Enter Q.
-The final to-do list is printed out and the program is ended.
-
-
+- If available an old JSON file attached to a previous session with the assignment tracker will be opened.
+- Type 1 and press enter into shell where input asks “Choose an option (1-6)(Q for quit)”.
+- Enter a class code after being asked for one e.g. FRN120.
+- Enter name of assignment being asked for an assignment e.g. Oral exam.
+- Enter a date in the format of “YYYY-MM-DD” exactly e.g. 2026-01-07.
+- You will be given the option to add another assignment for another class. 
+- Continue adding course codes followed by assignments until you have entered all your desired assignments.
+- When done enter Q  to quit when asked “What class would you like to enter an assignment for? (Q to quit):”.
+- Enter 2 into shell where input asks “Choose an option (1-6)(Q for quit)”.
+- To remove an assignment start by entering the course code e.g. FRN120.
+- To remove assignment type in name of assignment into shell after “Which assignment for FRN120?” Oral exam.
+- Assignment is removed.
+- When done enter Q  to quit when asked “What class would you like to enter an assignment for? (Q to quit):”.
+- Want to print for a specific course’s assignments? Enter 3 after “Choose an option (1-6)(Q for quit):“. 
+- Type in name of specific course code e.g. ENG 280.
+- Any assignments saved with that course code will come up if there is none you will be told so.
+- When done enter Q  to quit when asked “What specific course would you like to see your assignments for? (Q for quit):”.
+- Enter 4 after ”Choose an option (1-6)(Q for quit):”.
+- Assignments are printed in a Sorted to do list.
+- When done enter Q  to quit when asked “What specific course would you like to see your assignments for? (Q for quit):”.
+- Enter 5 when asked to choose an option.
+- Most urgent assignment comes up. 
+- It is printed.
+- Enter 6 after  “Choose an option (1-6)(Q for quit)”.
+- This saves changes as a JSON file that can be reopened later.
+- Done with an assignment tracker? Enter Q.
+- The final to-do list is printed out and the program is ended.
